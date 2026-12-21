@@ -92,6 +92,11 @@ public static class HttpRequestMessageExtension
         }
 
         foreach (KeyValuePair<string, IEnumerable<string>> header in request.Headers)
-            clone.Headers.TryAddWithoutValidation(header.Key, header.Value);
+        {
+            if (header.Value is string[] { Length: 1 } single)
+                clone.Headers.TryAddWithoutValidation(header.Key, single[0]);
+            else
+                clone.Headers.TryAddWithoutValidation(header.Key, header.Value);
+        }
     }
 }
