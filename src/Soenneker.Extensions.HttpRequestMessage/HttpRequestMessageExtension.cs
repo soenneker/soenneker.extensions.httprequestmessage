@@ -83,8 +83,13 @@ public static class HttpRequestMessageExtension
 
     private static void CopyMetadata(System.Net.Http.HttpRequestMessage request, System.Net.Http.HttpRequestMessage clone)
     {
-        foreach (KeyValuePair<string, object?> option in request.Options)
-            clone.Options.TryAdd(option.Key, option.Value);
+        // HttpRequestOptions exposes Count explicitly. Avoid boxing its enumerator when empty.
+        IReadOnlyDictionary<string, object?> options = request.Options;
+        if (options.Count != 0)
+        {
+            foreach (KeyValuePair<string, object?> option in request.Options)
+                clone.Options.TryAdd(option.Key, option.Value);
+        }
 
         foreach (KeyValuePair<string, IEnumerable<string>> header in request.Headers)
             clone.Headers.TryAddWithoutValidation(header.Key, header.Value);
