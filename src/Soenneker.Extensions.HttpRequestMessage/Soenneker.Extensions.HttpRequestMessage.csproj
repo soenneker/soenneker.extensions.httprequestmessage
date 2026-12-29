@@ -46,6 +46,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Extensions.HttpContent" Version="11.0.1102" />
+        <PackageReference Include="Soenneker.Extensions.HttpContent" Version="11.0.1103" />
     </ItemGroup>
 </Project>
